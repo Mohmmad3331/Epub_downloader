@@ -60,3 +60,7 @@ img[src="null"] { display: none !important; }
 #chapterUrlsTable th:nth-child(2), #chapterUrlsTable td:nth-child(2) { width: auto; }
 #chapterUrlsTable [hidden], #chapterUrlsTable td[hidden], #chapterUrlsTable th[hidden] { display: none !important; }
 #progressString { color: inherit !important; }
+
+#chapterBanner { font-weight: bold; font-size: 16px; padding: 10px; margin: 8px 0; border-radius: 8px;
+  background: #e8f5e9; color: #1b5e20; text-align: center; }
+@media (prefers-color-scheme: dark) { #chapterBanner { background: #1b3a1f; color: #c8e6c9; } }

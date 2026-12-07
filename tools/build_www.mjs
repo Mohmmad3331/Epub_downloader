@@ -74,8 +74,10 @@ const shim = fs.readFileSync(path.join(root, "shim/shim.js"), "utf8")
   .replace("/*__MESSAGES__*/{}", () => JSON.stringify(messages))
   .replace('/*__VERSION__*/"0"', () => JSON.stringify(JSON.parse(fs.readFileSync(path.join(plugin, "manifest.json"), "utf8")).version));
 fs.writeFileSync(path.join(out, "shim.js"), shim);
+fs.copyFileSync(path.join(root, "shim/autodetect.js"), path.join(out, "autodetect.js"));
 fs.copyFileSync(path.join(root, "shim/mobile.css"), path.join(out, "css/mobile.css"));
 html = fs.readFileSync(path.join(out, "popup.html"), "utf8")
-  .replace("</head>", '    <link href="css/mobile.css" rel="stylesheet" type="text/css" />\n</head>');
+  .replace("</head>", '    <link href="css/mobile.css" rel="stylesheet" type="text/css" />\n</head>')
+  .replace("</body>", '    <script src="autodetect.js"></script>\n</body>');
 fs.writeFileSync(path.join(out, "popup.html"), html);
 console.log("assets written to " + out);
