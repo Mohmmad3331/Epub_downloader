@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="fa" dir="rtl">
 <head>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <script src="shim.js"></script>
@@ -17,7 +17,7 @@
             <span id="spanExtensionVersion"></span>
         </section>
         <section id="readingListSection" hidden="true">
-            <button id="closeReadingList">Close</button>
+            <button id="closeReadingList">بستن</button>
             <table id="readingListTable">
             </table>
         </section>
@@ -25,12 +25,12 @@
             <table id="errorSectionTable">
                 <tr>
                     <td>
-                        <button class="expandedButton" id="errorButtonOk" style="margin-left:4px; margin-right: 4px;">OK</button>
-                        <button class="expandedButton" id="errorButtonRetry" style="margin-left:4px; margin-right: 4px;">Retry</button>
-                        <button class="expandedButton" id="errorButtonOpenURL" style="margin-left:4px; margin-right: 4px;">Open URL for Captcha</button>
-                        <button class="expandedButton" id="errorButtonCopyURL" style="margin-left:4px; margin-right: 4px;">Copy URL for Captcha</button>
-                        <button class="expandedButton" id="errorButtonBlockURL" style="margin-left:4px; margin-right: 4px;">Block Website for future requests</button>
-                        <button class="expandedButton" id="errorButtonCancel" style="margin-left:4px; margin-right: 4px;">Cancel</button>
+                        <button class="expandedButton" id="errorButtonOk" style="margin-left:4px; margin-right: 4px;">تأیید</button>
+                        <button class="expandedButton" id="errorButtonRetry" style="margin-left:4px; margin-right: 4px;">تلاش دوباره</button>
+                        <button class="expandedButton" id="errorButtonOpenURL" style="margin-left:4px; margin-right: 4px;">باز کردن آدرس برای کپچا</button>
+                        <button class="expandedButton" id="errorButtonCopyURL" style="margin-left:4px; margin-right: 4px;">کپی آدرس برای کپچا</button>
+                        <button class="expandedButton" id="errorButtonBlockURL" style="margin-left:4px; margin-right: 4px;">مسدود کردن این سایت برای درخواست‌های بعدی</button>
+                        <button class="expandedButton" id="errorButtonCancel" style="margin-left:4px; margin-right: 4px;">انصراف</button>
                     </td>
                 </tr>
                 <tr id="errorMessageRow">
@@ -39,133 +39,133 @@
             </table>
         </section>
         <section id="defaultParserSection" hidden="true">
-            <p class="i18n">No parser found for this URL.  Default Parser will be used. Please specify how to obtain content from each web page.</p>
+            <p class="i18n">برای این آدرس پارسر اختصاصی پیدا نشد و پارسر پیش‌فرض استفاده می‌شود. لطفاً مشخص کنید متن هر صفحه از کجا برداشته شود.</p>
             <table>
                 <tr>
-                    <td>Hostname:</td>
+                    <td>نام میزبان:</td>
                     <td>
                         <input id="defaultParserHostName" type="text" name="defaultParserHostNameInput" size="30" value="" />
                     </td>
                 </tr>
                 <tr>
-                    <td>URL of first chapter:</td>
+                    <td>آدرس فصل اول:</td>
                     <td>
                         <input id="defaultParserTestChapterUrl" type="text" name="defaultParserTestChapterUrlInput" size="30" value="" />
                         <span id="smartDetectStatus" style="font-size:12px; margin-left:8px;"></span>
                     </td>
                 </tr>
                 <tr>
-                    <td>(required) CSS selector for element holding content to put into EPUB:</td>
+                    <td>(الزامی) انتخاب‌گر CSS برای متنی که باید در EPUB قرار گیرد:</td>
                     <td>
                         <input id="defaultParserContentCss" type="text" name="defaultParserContentCssInput" size="30" value="" />
                     </td>
                 </tr>
                 <tr>
-                    <td>CSS selector for element holding Title of Chapter:</td>
+                    <td>انتخاب‌گر CSS برای عنوان فصل:</td>
                     <td>
                         <input id="defaultParserChapterTitleCss" type="text" name="defaultParserChapterTitleCssInput" size="30" value="" />
                     </td>
                 </tr>
                 <tr>
-                    <td>CSS selector for element(s) to remove:</td>
+                    <td>انتخاب‌گر CSS برای عناصری که باید حذف شوند:</td>
                     <td>
                         <input id="defaultParserUnwantedElementsCss" type="text" name="defaultParserUnwantedElementsCssInput" size="30" value="" />
                     </td>
                 </tr>
             </table>
-            <button id="testDefaultParserButton">Test</button>
-            <button id="finisheddefaultParserButton">Apply</button>
-            <button id="defaultParserHelpButton">Help...</button>
+            <button id="testDefaultParserButton">آزمایش</button>
+            <button id="finisheddefaultParserButton">اعمال</button>
+            <button id="defaultParserHelpButton">راهنما...</button>
             <br />
             <br />
             <div class="withBorder">
                 <div class="scrollingtable withMargin" id="defaultParserVewResult"></div>
             </div>
             <div id="defaultParserInstructions" hidden="true">
-                <h3>Instructions</h3>
-                <p>WebToEpub does not know what content on each web page (chapter) to put into the EPUB.</p>
-                <p>Use this screen to tell WebToEpub which element on the web page has the wanted content.</p>
-                <p>Give a <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Selectors">CSS Selector</a> for the wanted element.</p>
-                <p>After providing the CSS Selector, test it works by clicking the "Test" button. Which will make this box show you what will be packed into the first chapter of the EPUB.</p>
+                <h3>راهنما</h3>
+                <p>برنامه نمی‌داند از هر صفحه (فصل) کدام بخش را در EPUB بگذارد.</p>
+                <p>در این صفحه مشخص کنید متن موردنظر در کدام عنصر صفحه است.</p>
+                <p>برای آن عنصر یک <a href="https://developer.mozilla.org/fa/docs/Web/CSS/CSS_Selectors">انتخاب‌گر CSS</a> بنویسید (مثلاً <code>#content</code>).</p>
+                <p>بعد از نوشتن انتخاب‌گر، دکمهٔ «آزمایش» را بزنید تا محتوای فصل اول در کادر پایین نمایش داده شود.</p>
                 <br />
-                <p class="warning"><strong>For more details, and a worked example, click the "Help" button above.</strong></p>
+                <p class="warning"><strong>برای توضیح بیشتر و مثال، دکمهٔ «راهنما» را بزنید.</strong></p>
             </div>
         </section>
         <section id="inputSection">
             <table id="inputTable">
                 <tr>
-                    <td>Starting URL</td>
+                    <td>آدرس شروع</td>
                     <td>
                         <input id="startingUrlInput" type="url" name="startingUrlInput" />
                     </td>
                     <td>
-                        <button id="loadAndAnalyseButton">Load and Analyse</button>
+                        <button id="loadAndAnalyseButton">بارگذاری و تحلیل</button>
                     </td>
                 </tr>
                 <tr>
-                    <td>Title</td>
+                    <td>عنوان</td>
                     <td><input id="titleInput" type="text" name="titleInput" /></td>
                 </tr>
                 <tr>
-                    <td>Author</td>
+                    <td>نویسنده</td>
                     <td><input id="authorInput" type="text" name="authorInput" /></td>
                 </tr>
                 <tr>
-                    <td>Language</td>
+                    <td>زبان</td>
                     <td><input id="languageInput" type="text" name="languageInput" /></td>
                 </tr>
                 <tr>
-                    <td>Filename</td>
+                    <td>نام فایل</td>
                     <td><input id="fileNameInput" type="text" name="fileNameInput" /></td>
                 </tr>
                 <tr id="removeAuthorNotesRow" hidden="true">
                     <td><input id="removeAuthorNotesCheckbox" type="checkbox" name="removeAuthorNotesCheckbox" value="false"></td>
-                    <td>Remove Author Notes</td>
+                    <td>حذف یادداشت‌های نویسنده</td>
                 </tr>
                 <tr id="removeChapterNumberRow" hidden="true">
                     <td><input id="removeChapterNumberCheckbox" type="checkbox" name="removeChapterNumberCheckbox" value="false"></td>
-                    <td>Remove Chapter Numbers</td>
+                    <td>حذف شمارهٔ فصل‌ها</td>
                 </tr>
                 <tr id="removeOriginalRow" hidden="true">
                     <td><input id="removeOriginalCheckbox" type="checkbox" name="removeOriginalCheckbox" value="true"></td>
-                    <td>Remove Original/Raw Text</td>
+                    <td>حذف متن اصلی/خام</td>
                 </tr>
                 <tr id="selectTranslationAiRow" hidden="true">
                     <td><input id="selectTranslationAiCheckbox" type="checkbox" name="selectTranslationAiCheckbox" value="false"></td>
-                    <td>Download raw (no login)</td>
+                    <td>دانلود متن خام (بدون ورود)</td>
                 </tr>
                 <tr id="selectRetryLongerRow" hidden="true">
                     <td><input id="selectRetryLongerCheckbox" type="checkbox" name="selectRetryLongerCheckbox" value="false"></td>
-                    <td>Retry Chapter for up to 1h (it looks like WebToEpub is stuck)</td>
+                    <td>تلاش مجدد تا یک ساعت (وقتی برنامه گیر کرده به نظر می‌رسد)</td>
                 </tr>
                 <tr id="removeTranslatedRow" hidden="true">
                     <td><input id="removeTranslatedCheckbox" type="checkbox" name="removeTranslatedCheckbox" value="false"></td>
-                    <td>Remove Translated Text</td>
+                    <td>حذف متن ترجمه‌شده</td>
                 </tr>
                 <tr  id="passwordRow" hidden="true">
-                    <td>Password</td>
+                    <td>گذرواژه</td>
                     <td><input id="passwordInput" type="text" name="passwordInput" /></td>
                 </tr>
                 <tr id="coverUrlSection">
-                    <td>Cover Image URL:</td>
+                    <td>آدرس تصویر جلد:</td>
                     <td colspan="2">
                         <input id="coverImageUrlInput" style="width: 68%;" type="text" name="coverImageUrlInput">
-                        <button id="clearCoverImageUrlButton">Clear URL</button>
+                        <button id="clearCoverImageUrlButton">پاک کردن آدرس</button>
                     </td>
                     <td rowspan="2">   <img id="sampleCoverImg" /></td>
                 </tr>
             </table>
 
             <div class="progressSection">
-                <button id="packEpubButton" class="expandedButton">Pack EPUB</button>
+                <button id="packEpubButton" class="expandedButton">ساخت EPUB</button>
                 <progress id="fetchProgress" value=" 0" max="1"></progress>
                 <span id="progressString"></span>
-                <button data-libclick="yes" id="LibAddToLibrary" class="expandedButton">Add to Library</button>
-                <button data-libclick="yes" id="LibPauseToLibrary" class="expandedButton" hidden="true">Pause to Library</button>
+                <button data-libclick="yes" id="LibAddToLibrary" class="expandedButton">افزودن به کتابخانه</button>
+                <button data-libclick="yes" id="LibPauseToLibrary" class="expandedButton" hidden="true">توقف افزودن به کتابخانه</button>
             </div>
             <div class="HiddenButtonSection">
-                <button id="hiddenBibButton">Library</button>
-                <button id="advancedOptionsButton">Advanced Options</button>
+                <button id="hiddenBibButton">کتابخانه</button>
+                <button id="advancedOptionsButton">تنظیمات پیشرفته</button>
             </div>
             <section id="hiddenBibSection" hidden="true">
                 <div id="LibraryTemplate" hidden="true">
@@ -174,16 +174,16 @@
                         <tbody>
                             <tr>
                                 <td id="LibTemplateLibraryUses">Library uses: </td>
-                                <td colspan="2"><button id="LibTemplateUpdateAll">Update all</button></td>
-                                <td colspan="2"><button id="LibTemplateClearLibrary">Clear Library</button></td>
-                                <td colspan="2"><button id="LibTemplateExportLibrary">Export Library</button></td>
-                                <td colspan="2"><button id="LibTemplateImportEpubButton">Import Library</button></td>
-                                <td colspan="2"><button id="LibTemplateAddListToLibrary">Add novels to Library</button></td>
-                                <td colspan="2"><button id="LibTemplateAddListToLibraryPaused">Add novels to Library paused</button></td>
+                                <td colspan="2"><button id="LibTemplateUpdateAll">به‌روزرسانی همه</button></td>
+                                <td colspan="2"><button id="LibTemplateClearLibrary">پاک کردن کتابخانه</button></td>
+                                <td colspan="2"><button id="LibTemplateExportLibrary">خروجی گرفتن از کتابخانه</button></td>
+                                <td colspan="2"><button id="LibTemplateImportEpubButton">ورود کتابخانه</button></td>
+                                <td colspan="2"><button id="LibTemplateAddListToLibrary">افزودن رمان‌ها به کتابخانه</button></td>
+                                <td colspan="2"><button id="LibTemplateAddListToLibraryPaused">افزودن رمان‌ها به کتابخانه (متوقف)</button></td>
                             </tr>
                             <tr>
-                                <td id="LibTemplateUploadEpubFileLabel">Upload an Epub File to the Library.</td>
-                                <button id="LibTemplateUploadEpubButton">Upload Epub</button>
+                                <td id="LibTemplateUploadEpubFileLabel">یک فایل EPUB به کتابخانه آپلود کنید.</td>
+                                <button id="LibTemplateUploadEpubButton">آپلود EPUB</button>
                                 <input type="file" data-libepubid="LibEpubNew" id="LibEpubNewUpload">
                             </tr>
                             <tr>
@@ -191,31 +191,31 @@
                                     <img src="">
                                 </td>
                                 <td colspan="2">
-                                    <button id="LibTemplateDeleteEpub">Delete EPUB</button>
-                                    <button id="LibTemplateSearchNewChapter">Search new Chapters</button>
-                                    <button id="LibTemplateUpdateNewChapter">Update</button>
-                                    <button id="LibTemplateDownload">Download EPUB</button>
+                                    <button id="LibTemplateDeleteEpub">حذف EPUB</button>
+                                    <button id="LibTemplateSearchNewChapter">جستجوی فصل‌های جدید</button>
+                                    <button id="LibTemplateUpdateNewChapter">به‌روزرسانی</button>
+                                    <button id="LibTemplateDownload">دانلود EPUB</button>
                                     <label style="cursor: pointer;">
-                                        <button id="LibTemplateMergeUploadButton" style="pointer-events: none;">Add Chapter from different EPUB</button>
-                                        <button id="LibTemplateEditMetadataButton">Edit Metadata</button>
+                                        <button id="LibTemplateMergeUploadButton" style="pointer-events: none;">افزودن فصل از EPUB دیگر</button>
+                                        <button id="LibTemplateEditMetadataButton">ویرایش اطلاعات کتاب</button>
                                     </label>
                                     <input type="file">
                                 </td>
                             </tr>
                             <tr>
-                                <td id="LibTemplateNewChapter"> new</td><td style="padding:0;">
-                                <td id="LibTemplateURL">Story URL</td><td style="padding:0;">
+                                <td id="LibTemplateNewChapter">جدید</td><td style="padding:0;">
+                                <td id="LibTemplateURL">آدرس داستان</td><td style="padding:0;">
                                     <table style="border-spacing:0;">
                                         <tbody id="LibTemplateURLWarning">
                                             <tr>
-                                                <td id="LibTemplateWarningURLChange">Warning: Change URL only if you know what you are doing.</td>
+                                                <td id="LibTemplateWarningURLChange">هشدار: آدرس را فقط در صورت اطمینان تغییر دهید.</td>
                                             </tr>
                                         </tbody>
                                         <tbody>
                                             <tr>
                                                 <td style="padding:0;">
                                                     <input type="url" value="Library template">
-                                                    <button id="LibTemplateOpenURLButton">Open URL</button>
+                                                    <button id="LibTemplateOpenURLButton">باز کردن آدرس</button>
                                                 </td>
                                             </tr>
                                         </tbody>
@@ -223,36 +223,36 @@
                                 </td>
                             </tr>
                             <tr>
-                                <td id="LibTemplateFilename">Filename</td>
+                                <td id="LibTemplateFilename">نام فایل</td>
                                 <td>
                                     <input type="text" value="Library template">
                                 </td>
                             </tr>
                             <tr>
-                                <td id="LibTemplateMetadataSave">Save Metadata</td>
+                                <td id="LibTemplateMetadataSave">ذخیرهٔ اطلاعات</td>
                             </tr>
                             <tr>
                             <tr>
-                                <td id="LibTemplateMetadataTitle">Title</td>
+                                <td id="LibTemplateMetadataTitle">عنوان</td>
                             </tr>
                             <tr>
-                                <td id="LibTemplateMetadataAuthor">Author</td>
+                                <td id="LibTemplateMetadataAuthor">نویسنده</td>
                             </tr>
                             <tr>
-                                <td id="LibTemplateMetadataLanguage">Language</td>
+                                <td id="LibTemplateMetadataLanguage">زبان</td>
                             </tr>
                             <tr>
-                                <td id="LibTemplateMetadataSubject">Tags</td>
+                                <td id="LibTemplateMetadataSubject">برچسب‌ها</td>
                             </tr>
                             <tr>
-                                <td id="LibTemplateMetadataDescription">Epub description</td>
-                                <td id="LibTemplateWarningInProgress">In Progress....</td>
+                                <td id="LibTemplateMetadataDescription">توضیحات کتاب</td>
+                                <td id="LibTemplateWarningInProgress">در حال انجام...</td>
                                 </tr>
                                 <tr>
-                                    <td id="LibTemplateMetadataPublisher">Publisher</td>
+                                    <td id="LibTemplateMetadataPublisher">ناشر</td>
                                 </tr>
                                 <tr>
-                                    <td id="LibTemplateMetadataCoverImageUrl">Cover Image URL:</td>
+                                    <td id="LibTemplateMetadataCoverImageUrl">آدرس تصویر جلد:</td>
                                 </tr>
                         </tbody>
                     </table>
@@ -260,15 +260,15 @@
                 <table>
                     <tr>
                         <td><input id="LibShowAdvancedOptionsCheckbox" type="checkbox" name="LibShowAdvancedOptionsCheckbox" checked="false"></td>
-                        <td><p>Show Advanced Library Options</p></td>
+                        <td><p>نمایش تنظیمات پیشرفتهٔ کتابخانه</p></td>
                     </tr>
                     <tr id="LibShowCompactViewRow" hidden="true">
                         <td><input id="LibShowCompactViewCheckbox" type="checkbox" name="LibShowCompactViewCheckbox" checked="false"></td>
-                        <td><p>Show Library in Compact Layout</p></td>
+                        <td><p>نمایش فشردهٔ کتابخانه</p></td>
                     </tr>
                     <tr id="LibDownloadEpubAfterUpdateRow" hidden="true">
                         <td><input id="LibDownloadEpubAfterUpdateCheckbox" type="checkbox" name="LibDownloadEpubAfterUpdateCheckbox" checked="true"></td>
-                        <td><p>Download Epubs after new Chapter got added automatically.</p></td>
+                        <td><p>دانلود خودکار EPUB پس از افزوده شدن فصل جدید</p></td>
                     </tr>
                 </table>
                 <div id="LibRenderResult">
@@ -278,98 +278,98 @@
             <section id="advancedOptionsSection" hidden="true">
                 <table id="AdditionalMetadatatable">
                     <tr>
-                        <td>Additional Metadata URL</td>
+                        <td>آدرس اطلاعات اضافی</td>
                         <td><input id="metadataUrlInput" type="text" name="metadataUrlInput" />
-                        <button id="loadMetadataButton">Load Additional Metadata</button></td>
+                        <button id="loadMetadataButton">بارگذاری اطلاعات بیشتر</button></td>
                     </tr>
                     <tr>
                         <td><input id="noAdditionalMetadataCheckbox" type="checkbox" name="noAdditionalMetadataCheckbox" checked="true"></td>
-                        <td>no Additional Metadata</td>
+                        <td>بدون اطلاعات اضافی</td>
                     </tr>
                     <tr>
                         <td><input id="autosearchmetadataCheckbox" type="checkbox" name="autosearchmetadataCheckbox" value="true"></td>
-                        <td>auto search Metadata on novelupdates (long loading time)</td>
+                        <td>جستجوی خودکار اطلاعات در novelupdates (زمان‌بر)</td>
                     </tr>
                     <tr>
                         <td><input id="lesstagsCheckbox" type="checkbox" name="lesstagsCheckbox" value="true"></td>
-                        <td>less tags</td>
+                        <td>برچسب‌های کمتر</td>
                     </tr>
                     <tr>
-                        <td>Tags</td>
+                        <td>برچسب‌ها</td>
                         <td><textarea rows="2" cols="60" id="subjectInput" type="text" name="subjectInput"></textarea></td>
                     </tr>
                     <tr>
-                        <td>Epub description</td>
+                        <td>توضیحات کتاب</td>
                         <td><textarea rows="2" cols="60" id="descriptionInput" type="text" name="descriptionInput"></textarea></td>
                     </tr>
                     <tr>
-                        <td>Publisher</td>
+                        <td>ناشر</td>
                         <td><input id="publisherInput" type="text" name="publisherInput" /></td>
                     </tr>
                     <tr>
-                        <td>Published</td>
+                        <td>تاریخ انتشار</td>
                         <td><input id="datePublishedInput" type="text" name="datePublishedInput" /></td>
                     </tr>
                     <tr id="seriesRow">
-                        <td>Series</td>
+                        <td>مجموعه</td>
                         <td><input id="seriesNameInput" type="text" name="titleInput" /></td>
                     </tr>
                     <tr id="volumeRow">
-                        <td>Volume</td>
+                        <td>جلد</td>
                         <td><input id="seriesIndexInput" type="text" name="titleInput" inputmode="decimal" /></td>
                     </tr>
                 </table>
                 <table id="advancedOptionsTable">
                     <tr>
                         <td><input id="ShowMoreMetadataOptionsCheckbox" type="checkbox" name="ShowMoreMetadataOptionsCheckbox" value="true"></td>
-                        <td>Show more Metadata options</td>
+                        <td>نمایش گزینه‌های بیشتر اطلاعات</td>
                     </tr>
                     <tr>
-                        <td>Custom Filename</td>
+                        <td>نام فایل دلخواه</td>
                         <td><input id="CustomFilenameInput" type="text" name="CustomFilenameInput"></td>
-                        <td><button id="CustomFilenameHelpButton">Help...</button></td>
+                        <td><button id="CustomFilenameHelpButton">راهنما...</button></td>
                     </tr>
                     <tr id="translatorRow" hidden="true">
-                        <td>Translator</td>
+                        <td>مترجم</td>
                         <td><input id="translatorInput" type="text" name="translatorInput" size="80" /></td>
                     </tr>
                     <tr>
-                        <td>Theme</td>
+                        <td>پوسته</td>
                         <td>
                             <select id="themeColorTag">
-                                <option class="i18n" value="LightMode">Always Light Mode</option>
-                                <option class="i18n" value="DarkMode">Always Dark Mode</option>
-                                <option class="i18n" selected="true" value="">Use current OS selection</option>
+                                <option class="i18n" value="LightMode">همیشه روشن</option>
+                                <option class="i18n" value="DarkMode">همیشه تیره</option>
+                                <option class="i18n" selected="true" value="">پیروی از تنظیم سیستم</option>
                             </select>
                         </td>
                     </tr>
                     <tr id="fileAuthorAsRow" hidden="true">
-                        <td>File Author as</td>
+                        <td>نویسندهٔ فایل به‌صورت</td>
                         <td><input id="fileAuthorAsInput" type="text" name="fileAuthorAsInput" size="80"></td>
                     </tr>
                     <tr id="styleSheetRow">
-                        <td>Stylesheet:</td>
+                        <td>شیوه‌نامه:</td>
                         <td><textarea id="stylesheetInput" rows="6" cols="60"></textarea></td>
                     </tr>
                     <tr id="stylesheetToDefaultRow">
                         <td></td>
-                        <td><button id="stylesheetToDefaultButton">Reset stylesheet to default</button></td>
+                        <td><button id="stylesheetToDefaultButton">بازنشانی شیوه‌نامه به پیش‌فرض</button></td>
                     </tr>
                     <tr id="skipImagesRow">
                         <td><input id="skipImagesCheckbox" type="checkbox" name="skipImagesCheckbox" value="true"></td>
-                        <td>Skip Images</td>
+                        <td>نادیده گرفتن تصاویر</td>
                     </tr>
                     <tr id="includeImageSourceUrlRow">
                         <td><input id="includeImageSourceUrlCheckboxInput" type="checkbox" name="includeImageSourceUrlCheckboxInput" value="true"></td>
-                        <td>Include URL of Images</td>
+                        <td>افزودن آدرس تصاویر</td>
                     </tr>
                     <tr id="highestResolutionImagesRow" hidden="true">
                         <td><input id="highestResolutionImagesCheckboxInput" type="checkbox" name="highestResolutionImagesCheckboxInput" value="true"></td>
-                        <td>Fetch Highest Resolution Images</td>
+                        <td>دریافت تصاویر با بالاترین وضوح</td>
                     </tr>
                     <tr id="compressImagesRow">
                         <td><input id="compressImagesCheckbox" type="checkbox" name="compressImagesCheckbox" value="false"></td>
-                        <td>Compress Images</td>
+                        <td>فشرده‌سازی تصاویر</td>
                     </tr>
                     <tr>
                     <td></td>
@@ -379,112 +379,112 @@
                                 <td>
                                     <input id="compressImagesMaxResolutionTag" type="number" name="compressImagesMaxResolutionTag" style="width: 61px;" value="1080" min="100">
                                 </td>
-                                <td>Compressed Resolution</td>
+                                <td>وضوح تصاویر فشرده</td>
                             </tr>
                             <tr>
                                 <td>
                                     <select id="compressImagesType" name="compressImagesType">
-                                        <option value="auto">auto</option>
+                                        <option value="auto">خودکار</option>
                                         <option value="jpg">jpg</option>
                                         <option value="webp">webp</option>
                                         <option value="png">png</option>
                                     </select>
                                 </td>
-                                <td>Compressed Image Format</td>
+                                <td>قالب تصاویر فشرده</td>
                             </tr>
                             <tr>
                                 <td>
                                     <input id="compressImagesJpgCoverCheckbox" type="checkbox" name="compressImagesJpgCover" value="false">
                                 </td>
-                                <td>Restrict Cover Image to JPEG</td>
+                                <td>محدود کردن جلد به JPEG</td>
                             </tr>
                             <tr>
                                 <td>
                                     <input id="compressImagesAnimatedCheckbox" type="checkbox" name="compressImagesAnimated" value="true">
                                 </td>
-                                <td>Compress Animated Images to single frame (GIF, APNG, WebP)</td>
+                                <td>تبدیل تصاویر متحرک به یک فریم (GIF, APNG, WebP)</td>
                             </tr>
                         </table>
                     </td>
                     </tr>
                     <tr id="unSuperScriptAlternateTranslations" hidden="true">
                         <td><input id="unSuperScriptCheckboxInput" type="checkbox" name="unSuperScriptCheckboxInput" value="true"></td>
-                        <td>Remove superscript from alternate translations</td>
+                        <td>حذف بالانویس از ترجمه‌های جایگزین</td>
                     </tr>
                     <tr id="useSvgForImages">
                         <td><input id="useSvgForImagesInput" type="checkbox" name="useSvgForImagesInput" value="true"></td>
-                        <td>Use &lt;svg> for images</td>
+                        <td>استفاده از &lt;svg> برای تصاویر</td>
                     </tr>
                     <tr id="removeNextAndPreviousChapterHyperlinks">
                         <td><input id="removeNextAndPreviousChapterHyperlinksInput" type="checkbox" name="removeNextAndPreviousChapterHyperlinksInput" value="true"></td>
-                        <td>Remove Next and Previous Chapter Hyperlinks</td>
+                        <td>حذف پیوندهای فصل بعدی و قبلی</td>
                     </tr>
                     <tr id="advancedOptionsVisibleByDefaultRow">
                         <td><input id="advancedOptionsVisibleByDefaultCheckbox" type="checkbox" name="advancedOptionsVisibleByDefaultCheckbox" value="true"></td>
-                        <td>Advanced Options Visible by Default</td>
+                        <td>نمایش پیش‌فرض تنظیمات پیشرفته</td>
                     </tr>
                     <tr>
-                        <td>Manually Select Parser:</td>
+                        <td>انتخاب دستی پارسر:</td>
                         <td>
                             <select id="manuallySelectParserTag" />
                         </td>
                     </tr>
                     <tr id="resetRow">
                         <td></td>
-                        <td><button id="resetButton">Reset</button></td>
+                        <td><button id="resetButton">بازنشانی</button></td>
                     </tr>
                     <tr id="noDownloadPopupFileRow">
                         <td><input id="noDownloadPopupCheckbox" type="checkbox" name="noDownloadPopupCheckbox" value="false"></td>
-                        <td>Don't popup 'SaveAs' dialog when save Epub</td>
+                        <td>پنجرهٔ «ذخیره به‌عنوان» نمایش داده نشود</td>
                     </tr>
                     <tr id="disableShiftClickAlertRow">
                       <td><input id="disableShiftClickAlertCheckbox" type="checkbox" name="disableShiftClickAlertCheckbox" value="false"></td>
-                      <td>Disable Shift+Click Selection Alert</td>
+                      <td>غیرفعال کردن هشدار انتخاب با Shift+کلیک</td>
                     </tr>
                     <tr id="disableImageResErrorRow">
                       <td><input id="disableImageResErrorCheckbox" type="checkbox" name="disableImageResErrorCheckbox" value="false"></td>
-                      <td>Disable High Resolution Image Fetch Failure Warning</td>
+                      <td>غیرفعال کردن هشدار شکست دریافت تصویر با وضوح بالا</td>
                     </tr>
                     <tr id="disableWebpImageFormatErrorRow">
                       <td><input id="disableWebpImageFormatErrorCheckbox" type="checkbox" name="disableWebpImageFormatErrorCheckbox" value="false"></td>
-                      <td>Disable WebP Image Format Compatibility Warning</td>
+                      <td>غیرفعال کردن هشدار سازگاری قالب WebP</td>
                     </tr>
                     <tr id="writeErrorHistoryToFileRow">
                         <td><input id="writeErrorHistoryToFileCheckbox" type="checkbox" name="writeErrorHistoryToFileCheckbox" value="false"></td>
-                        <td>Write error messages to file</td>
+                        <td>ذخیرهٔ پیام‌های خطا در فایل</td>
                     </tr>
                     <tr id="createEpub3FileRow">
                         <td><input id="createEpub3Checkbox" type="checkbox" name="createEpub3Checkbox" value="false"></td>
-                        <td>Create EPUB 3</td>
+                        <td>ساخت EPUB 3</td>
                     </tr>
                     <tr id="useFullTitleAsFileName">
                         <td><input id="useFullTitleAsFileNameCheckbox" type="checkbox" name="useFullTitleAsFileNameCheckbox" value="false"></td>
-                        <td>Use full title as file name</td>
+                        <td>استفاده از عنوان کامل به‌عنوان نام فایل</td>
                     </tr>
                     <tr id="removeIllegalCharacterFromFilenameOnDownload">
                         <td><input id="removeIllegalCharacterFromFilenameOnDownloadCheckbox" type="checkbox" name="removeIllegalCharacterFromFilenameOnDownloadCheckbox" value="false"></td>
-                        <td>Remove illegal characters from filename on download</td>
+                        <td>حذف نویسه‌های غیرمجاز از نام فایل</td>
                     </tr>
                     <tr id="overwriteEpubWhenDuplicateFilename">
                         <td><input id="overwriteEpubWhenDuplicateFilenameCheckbox" type="checkbox" name="overwriteEpubWhenDuplicateFilenameCheckbox" value="false"></td>
-                        <td>Overwrite existing EPUB file with same name</td>
+                        <td>جایگزینی فایل EPUB هم‌نام</td>
                     </tr>
                     <tr id="addInformationPageToEpub">
                         <td><input id="addInformationPageToEpubCheckbox" type="checkbox" name="addInformationPageToEpubCheckbox" value="true"></td>
-                        <td>Add Information page to Epub</td>
+                        <td>افزودن صفحهٔ اطلاعات به EPUB</td>
                     </tr>
                     <tr id="chaptersPageInChapterListRow">
                         <td><input id="chaptersPageInChapterListCheckbox" type="checkbox" name="chaptersPageInChapterListbox" value="false"></td>
-                        <td>Add Page with Chapters to Chapters List</td>
+                        <td>افزودن صفحهٔ فهرست به فهرست فصل‌ها</td>
                     </tr>
                     <tr id="autoParserSelectIncludesBTSeriesPageRow">
                         <td><input id="autoParserSelectIncludesBTSeriesPageCheckbox" type="checkbox" name="autoParserSelectIncludesBTSeriesPage" value="false"></td>
-                        <td>Automatic parser select includes Baka-Tsuki Series Page Parser</td>
-                        <td><button id="seriesPageHelpButton">Help...</button></td>
+                        <td>انتخاب خودکار پارسر شامل پارسر صفحهٔ مجموعهٔ Baka-Tsuki شود</td>
+                        <td><button id="seriesPageHelpButton">راهنما...</button></td>
                     </tr>
                     <tr id="skipChaptersThatFailFetch">
                         <td><input id="skipChaptersThatFailFetchCheckbox" type="checkbox" name="skipChaptersThatFailFetchCheckbox" value="false"></td>
-                        <td>Skip chapters that return HTTP 404 error</td>
+                        <td>رد کردن فصل‌هایی که خطای 404 می‌دهند</td>
                     </tr>
                     <tr id="maxChaptersPerEpub">
                         <td>
@@ -498,39 +498,39 @@
                                 <option value="10,000" selected>10,000</option>
                             </select>
                         </td>
-                        <td>Max chapters per EPUB</td>
+                        <td>حداکثر فصل در هر EPUB</td>
                     </tr>
                     <tr id="manualDelayPerChapter">
                         <td>
                             <input id="manualDelayPerChapterTag" type="number" name="manualDelayPerChapterTag" style="width: 61px;" inputmode="decimal">
                         </td>
-                        <td>Delay per chapter in ms</td>
+                        <td>تأخیر برای هر فصل (میلی‌ثانیه)</td>
                     </tr>
                     <tr id="overrideParserDelayWithManualDelay">
                         <td><input id="overrideMinimumDelayCheckbox" type="checkbox" name="overrideMinimumDelayCheckbox" value="false"></td>
-                        <td>Override Delay per chapter Value (where applicable)</td>
+                        <td>جایگزینی تأخیر هر فصل (در صورت امکان)</td>
                     </tr>
                     <tr id="IncludeInReadingListRow">
                         <td><input id="includeInReadingListCheckbox" type="checkbox" name="includeInReadingListCheckbox" value="false"></td>
-                        <td>Include in Reading List</td>
+                        <td>افزودن به فهرست مطالعه</td>
                     </tr>
                     <tr id="viewReadingListRow">
                         <td></td>
-                        <td><button id="viewReadingListButton">View Reading List</button></td>
+                        <td><button id="viewReadingListButton">نمایش فهرست مطالعه</button></td>
                     </tr>
                     <tr id="developerStuffRow">
-                        <td>Developer Stuff:</td>
+                        <td>ابزار توسعه‌دهنده:</td>
                         <td>
                             <input id="diagnosticsCheckBoxInput" type="checkbox" name="diagnosticsCheckBoxInput" value="false">
-                            <button id="reloadButton" hidden="true">Reload</button>
+                            <button id="reloadButton" hidden="true">بارگذاری مجدد</button>
                         </td>
                     </tr>
                     <tr id="writeOptionsRow">
                         <td></td>
-                        <td><button id="writeOptionsButton">Write Options to file</button></td>
+                        <td><button id="writeOptionsButton">ذخیرهٔ تنظیمات در فایل</button></td>
                     </tr>
                     <tr id="readOptionsRow">
-                        <td>Read Options from file:</td>
+                        <td>خواندن تنظیمات از فایل:</td>
                         <td><input id="readOptionsInput" type="file" name="readOptionsInput"></td>
                     </tr>
                 </table>
@@ -540,11 +540,11 @@
         <section id="imageSection" hidden="true">
             <table id="imageOptionsTable">
                 <tr id="duplicateImagesRow">
-                    <td>Remove Duplicate Images:</td>
+                    <td>حذف تصاویر تکراری:</td>
                     <td><input id="removeDuplicateImages" type="checkbox" name="removeDuplicateImages" value="false"></td>
                 </tr>
                 <tr id="coverFromUrlRow">
-                    <td>Cover from URL:</td>
+                    <td>جلد از آدرس:</td>
                     <td><input id="coverFromUrlCheckboxInput" type="checkbox" name="coverFromUrlCheckboxInput" value="false"></td>
                 </tr>
             </table>
@@ -556,18 +556,18 @@
             <div id="chapterSelectControlsDiv">
                 <table id="rangeSelectTable">
                     <tr id="rangeStartChapterRow">
-                        <td>First Chapter</td>
+                        <td>فصل اول</td>
                         <td><select id="selectRangeStartChapter" /></td>
                         <td><input id="showChapterUrlsCheckbox" type="checkbox" name="showChapterUrlsCheckbox" value="false"></td>
-                        <td>Show URLs of Chapters</td>
+                        <td>نمایش آدرس فصل‌ها</td>
                     </tr>
                     <tr id="rangeEndChapterRow">
-                        <td>Last Chapter</td>
+                        <td>فصل آخر</td>
                         <td><select id="selectRangeEndChapter" /></td>
-                        <td colspan="2">&nbsp; <button id="viewFiltersButton">Filters</button></td>
+                        <td colspan="2">&nbsp; <button id="viewFiltersButton">فیلترها</button></td>
                     </tr>
                     <tr id="rangeChapterCountRow">
-                        <td>Chapter Count:</td>
+                        <td>تعداد فصل‌ها:</td>
                         <td colspan="3">
                             <table width="100%">
                                 <tr>
@@ -580,27 +580,27 @@
                     </tr>
                 </table>
                 <div>
-                    <button id="selectAllUrlsButton">Select All</button>
-                    <button id="unselectAllUrlsButton">Unselect All</button>
-                    <button id="reverseChapterUrlsOrderButton">Reverse Chapter URLs Order</button>
-                    <button id="editChaptersUrlsButton">Edit Chapter URLs</button>
-                    <button id="copyUrlsToClipboardButton">Copy URLs to Clipboard</button>
+                    <button id="selectAllUrlsButton">انتخاب همه</button>
+                    <button id="unselectAllUrlsButton">لغو انتخاب همه</button>
+                    <button id="reverseChapterUrlsOrderButton">معکوس کردن ترتیب فصل‌ها</button>
+                    <button id="editChaptersUrlsButton">ویرایش آدرس فصل‌ها</button>
+                    <button id="copyUrlsToClipboardButton">کپی آدرس‌ها</button>
                 </div>
             </div>
-            <button id="applyChangesButton" hidden="true">Apply Changes</button>
-            <p id="editURLsHint" class="i18n" hidden="true">You can edit the URLs in html format or as a simple URL list (one URL per line).</p>
-            <div id="findingChapterUrlsMessageRow" class="i18n warning">Searching for URLs.  Please wait.</div>
+            <button id="applyChangesButton" hidden="true">اعمال تغییرات</button>
+            <p id="editURLsHint" class="i18n" hidden="true">می‌توانید آدرس‌ها را به‌صورت HTML یا فهرست ساده (هر خط یک آدرس) ویرایش کنید.</p>
+            <div id="findingChapterUrlsMessageRow" class="i18n warning">در حال جستجوی آدرس‌ها. لطفاً صبر کنید.</div>
             <table id="chapterUrlsTable" class="chapterlist">
                 <tr>
-                    <th align="left">Include?</th>
-                    <th align="left">Title</th>
-                    <th align="left" hidden="true">URL</th>
+                    <th align="left">شامل؟</th>
+                    <th align="left">عنوان</th>
+                    <th align="left" hidden="true">آدرس</th>
                 </tr>
             </table>
             <div>
                 <textarea id="editChaptersUrlsInput" class="allSpace" cols="200" rows="20" hidden="true"></textarea>
             </div>
-            <button id="applyChangesButton2" hidden="true">Apply Changes</button>
+            <button id="applyChangesButton2" hidden="true">اعمال تغییرات</button>
         </section>
     </div>
 
@@ -609,7 +609,7 @@
         <section id="sbFilters" hidden="true">
             <table style="width:100%;">
                 <tr>
-                    <th colspan="2">Filters</th>
+                    <th colspan="2">فیلترها</th>
                 </tr>
             </table>
             <form id="sbFiltersForm" disabled> </form>

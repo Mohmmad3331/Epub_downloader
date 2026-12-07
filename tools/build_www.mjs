@@ -30,6 +30,15 @@ for (const [from, to] of [
 
 // English messages (the app UI is English; WebToEpub supports more locales via the Library)
 const messages = JSON.parse(fs.readFileSync(path.join(plugin, "_locales/en/messages.json"), "utf8"));
+// Persian: shim/fa.json maps (whitespace-normalised) English text -> Persian text
+const norm = t => t.replace(/\s+/g, " ").trim();
+const fa = Object.fromEntries(Object.entries(JSON.parse(fs.readFileSync(path.join(root, "shim/fa.json"), "utf8"))).map(([k, v]) => [norm(k), v]));
+const untranslated = [];
+for (const [key, m] of Object.entries(messages)) {
+  const t = fa[norm(m.message)];
+  if (t) m.message = t; else untranslated.push(key);
+}
+if (untranslated.length) console.warn("untranslated: " + untranslated.join(", "));
 fs.rmSync(path.join(out, "_locales"), { recursive: true, force: true });
 
 function resolveMessage(key) {
@@ -46,6 +55,16 @@ html = html.replace(/__MSG_[A-Za-z0-9_@]+__/g, k => {
   const r = resolveMessage(k);
   return r === null ? k : r.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 });
+const instr = [
+  ["<h3>Instructions</h3>", "<h3>راهنما</h3>"],
+  ["WebToEpub does not know what content on each web page (chapter) to put into the EPUB.", "برنامه نمی‌داند از هر صفحه (فصل) کدام بخش را در EPUB بگذارد."],
+  ["Use this screen to tell WebToEpub which element on the web page has the wanted content.", "در این صفحه مشخص کنید متن موردنظر در کدام عنصر صفحه است."],
+  ['Give a <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Selectors">CSS Selector</a> for the wanted element.', 'برای آن عنصر یک <a href="https://developer.mozilla.org/fa/docs/Web/CSS/CSS_Selectors">انتخاب‌گر CSS</a> بنویسید (مثلاً <code>#content</code>).'],
+  ['After providing the CSS Selector, test it works by clicking the "Test" button. Which will make this box show you what will be packed into the first chapter of the EPUB.', 'بعد از نوشتن انتخاب‌گر، دکمهٔ «آزمایش» را بزنید تا محتوای فصل اول در کادر پایین نمایش داده شود.'],
+  ['<p class="warning"><strong>For more details, and a worked example, click the "Help" button above.</strong></p>', '<p class="warning"><strong>برای توضیح بیشتر و مثال، دکمهٔ «راهنما» را بزنید.</strong></p>'],
+];
+for (const [a, b] of instr) html = html.split(a).join(b);
+html = html.replace('<html lang="en">', '<html lang="fa" dir="rtl">');
 // viewport for phones + shim must run before any WebToEpub script
 html = html.replace("<head>",
   '<head>\n    <meta name="viewport" content="width=device-width, initial-scale=1">\n    <script src="shim.js"></script>');
