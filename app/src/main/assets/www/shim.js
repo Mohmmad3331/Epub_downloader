@@ -94,6 +94,12 @@
     if (r.error) p.reject(new TypeError(r.error)); else p.resolve(r);
   };
   const dnrRules = [];
+  const verifyTried = new Set();
+  let verifyResolve = null;
+  window.__verifyDone = ok => { if (verifyResolve) { const r = verifyResolve; verifyResolve = null; r(!!ok); } };
+  function verifySite(url) {
+    return new Promise(resolve => { verifyResolve = resolve; B.openVerify(url); });
+  }
   function urlFilterToRegex(f) {
     let s = f.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*").replace(/\^/g, "[/?&=:]?");
     if (s.startsWith("\\|\\|")) s = "^https?://([^/]*\\.)?" + s.slice(4); else if (s.startsWith("\\|")) s = "^" + s.slice(2);
@@ -143,12 +149,20 @@
     const hobj = {}; headers.forEach((v, k) => hobj[k] = v);
     const signal = init.signal || (isReq ? input.signal : null);
     if (signal && signal.aborted) throw new DOMException("Aborted", "AbortError");
-    const id = nextId++;
-    const result = await new Promise((resolve, reject) => {
+    const callNative = () => new Promise((resolve, reject) => {
+      const id = nextId++;
       pending.set(id, { resolve, reject });
       if (signal) signal.addEventListener("abort", () => { pending.delete(id); B.cancelFetch(id); reject(new DOMException("Aborted", "AbortError")); });
       B.fetch(id, url, method, JSON.stringify(hobj), bodyB64, (init.redirect || "follow"));
     });
+    let result = await callNative();
+    // Cloudflare / captcha wall: let the user pass it once in an in-app browser, then retry
+    const host = new URL(url).hostname;
+    const lower = {}; Object.entries(result.headers || {}).forEach(([k, v]) => lower[k.toLowerCase()] = String(v));
+    if ((result.status === 403 || result.status === 503) && (/cloudflare/i.test(lower.server || "") || lower["cf-mitigated"]) && !verifyTried.has(host)) {
+      verifyTried.add(host);
+      if (await verifySite(url)) result = await callNative();
+    }
     const h = new Headers();
     Object.entries(result.headers || {}).forEach(([k, v]) => { if (k.toLowerCase() !== "set-cookie") { try { h.append(k, v); } catch (e) { /* ignore */ } } });
     const nullBody = [101, 204, 205, 304].includes(result.status);
@@ -198,7 +212,7 @@
     storage: { local: storageLocal },
     tabs: {
       onUpdated: makeEvent(), onRemoved: makeEvent(),
-      create: api(0, async o => { if (B && o && o.url) B.openExternal(o.url); return { id: 2, url: o && o.url }; }),
+      create: api(0, async o => { if (B && o && o.url) { if (/^https?:/i.test(o.url) && !o.url.startsWith(BASE)) { verifyTried.add(new URL(o.url).hostname); await verifySite(o.url); } } return { id: 2, url: o && o.url }; }),
       getCurrent: api(0, async () => ({ id: 1, url: location.href })),
       get: api(1, async id => ({ id, url: location.href })),
       query: api(1, async () => [{ id: 1, url: location.href, active: true }]),

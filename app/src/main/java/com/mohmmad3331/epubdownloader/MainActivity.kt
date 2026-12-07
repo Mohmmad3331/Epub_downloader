@@ -16,6 +16,13 @@ import android.webkit.WebResourceResponse
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import android.view.Gravity
+import android.view.View
+import android.view.ViewGroup
+import android.widget.Button
+import android.widget.FrameLayout
+import android.widget.LinearLayout
+import android.widget.TextView
 import android.widget.Toast
 import androidx.webkit.WebViewAssetLoader
 import okhttp3.Call
@@ -23,6 +30,7 @@ import okhttp3.Callback
 import okhttp3.Cookie
 import okhttp3.CookieJar
 import okhttp3.HttpUrl
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.MediaType.Companion.toMediaTypeOrNull
 import okhttp3.OkHttpClient
 import okhttp3.Request
@@ -75,12 +83,23 @@ class MainActivity : Activity() {
 
     private lateinit var userAgent: String
 
+    // --- "browser mode" for Cloudflare-protected sites -------------------------------------
+    private lateinit var root: FrameLayout
+    private lateinit var bar: LinearLayout
+    private var hostWeb: WebView? = null
+    private var verifying = false
+    private var verifiedOrigin: HttpUrl? = null
+
+    private fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         // long downloads (thousands of chapters) must not stall when the screen turns off
         window.addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         web = WebView(this)
-        setContentView(web)
+        root = FrameLayout(this)
+        root.addView(web, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+        setContentView(root)
 
         val s = web.settings
         s.javaScriptEnabled = true
@@ -142,6 +161,7 @@ class MainActivity : Activity() {
 
     @Deprecated("Deprecated in Java")
     override fun onBackPressed() {
+        if (verifying) { finishVerify(false); return }
         if (web.canGoBack()) web.goBack() else super.onBackPressed()
     }
 
@@ -178,6 +198,12 @@ class MainActivity : Activity() {
 
         @JavascriptInterface
         fun fetch(id: Int, url: String, method: String, headersJson: String, bodyB64: String, redirect: String) {
+            val vo = verifiedOrigin
+            val target = url.toHttpUrlOrNull()
+            if (vo != null && target != null && target.host == vo.host && hostWeb != null) {
+                runOnUiThread { browserFetch(id, url, method, headersJson, bodyB64) }
+                return
+            }
             try {
                 val builder = Request.Builder().url(url)
                 var contentType: String? = null
@@ -228,10 +254,8 @@ class MainActivity : Activity() {
             }
         }
 
-        private fun reply(id: Int, json: JSONObject) {
-            val js = "window.__nativeFetchDone($id, ${JSONObject.quote(json.toString())})"
-            runOnUiThread { web.evaluateJavascript(js, null) }
-        }
+        @JavascriptInterface
+        fun openVerify(url: String) { runOnUiThread { showVerify(url) } }
 
         @JavascriptInterface
         fun cancelFetch(id: Int) { calls.remove(id)?.cancel() }
@@ -287,6 +311,86 @@ class MainActivity : Activity() {
     }
 
     private var lastSavedName = ""
+
+    private fun reply(id: Int, json: JSONObject) {
+        val js = "window.__nativeFetchDone($id, ${JSONObject.quote(json.toString())})"
+        runOnUiThread { web.evaluateJavascript(js, null) }
+    }
+
+    /** Receives results of fetches executed inside the verified-site WebView. */
+    inner class HostBridge {
+        @JavascriptInterface
+        fun done(id: Int, json: String) {
+            try { reply(id, JSONObject(json)) } catch (e: Exception) { reply(id, JSONObject().put("error", e.toString())) }
+        }
+    }
+
+    private fun browserFetch(id: Int, url: String, method: String, headersJson: String, bodyB64: String) {
+        val hw = hostWeb ?: return reply(id, JSONObject().put("error", "browser not ready"))
+        val q = { t: String -> JSONObject.quote(t) }
+        val js = """(async function(){
+          function done(o){HostBridge.done($id, JSON.stringify(o));}
+          try{
+            var opts={method:${q(method)},headers:$headersJson,credentials:'include',redirect:'follow'};
+            var b=${q(bodyB64)};
+            if(b){var bin=atob(b),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);opts.body=u;}
+            var r=await fetch(${q(url)},opts);
+            var buf=new Uint8Array(await r.arrayBuffer()),s='';
+            for(var i=0;i<buf.length;i+=32768)s+=String.fromCharCode.apply(null,buf.subarray(i,i+32768));
+            var hs={};r.headers.forEach(function(v,k){hs[k]=v});
+            done({status:r.status,statusText:r.statusText,url:r.url,headers:hs,body:btoa(s)});
+          }catch(e){done({error:String(e)});}
+        })()"""
+        hw.evaluateJavascript(js, null)
+    }
+
+    /** Shows the site in an in-app browser so the user can pass Cloudflare / captcha checks. */
+    private fun showVerify(url: String) {
+        if (verifying) return
+        verifying = true
+        var hw = hostWeb
+        if (hw == null) {
+            hw = WebView(this)
+            hw.settings.javaScriptEnabled = true
+            hw.settings.domStorageEnabled = true
+            hw.settings.userAgentString = userAgent
+            CookieManager.getInstance().setAcceptThirdPartyCookies(hw, true)
+            hw.webViewClient = WebViewClient()
+            hw.addJavascriptInterface(HostBridge(), "HostBridge")
+            hostWeb = hw
+            root.addView(hw)
+            bar = LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL
+                setBackgroundColor(0xFF263238.toInt())
+                setPadding(dp(8), dp(6), dp(8), dp(6))
+                gravity = Gravity.CENTER_VERTICAL
+                layoutDirection = View.LAYOUT_DIRECTION_RTL
+            }
+            val label = TextView(this).apply {
+                text = "تأیید «من ربات نیستم» را انجام دهید. وقتی صفحهٔ سایت باز شد، «انجام شد» را بزنید."
+                setTextColor(0xFFFFFFFF.toInt()); textSize = 13f
+            }
+            val done = Button(this).apply { text = "انجام شد"; setOnClickListener { finishVerify(true) } }
+            val cancel = Button(this).apply { text = "انصراف"; setOnClickListener { finishVerify(false) } }
+            bar.addView(label, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+            bar.addView(done); bar.addView(cancel)
+            root.addView(bar, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.TOP))
+        }
+        hw.layoutParams = FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT).apply { topMargin = dp(64) }
+        bar.visibility = View.VISIBLE
+        hw.visibility = View.VISIBLE
+        hw.loadUrl(url)
+    }
+
+    private fun finishVerify(ok: Boolean) {
+        val hw = hostWeb ?: return
+        verifying = false
+        bar.visibility = View.GONE
+        // keep the page alive at 1x1 px: later requests for this site run inside it (real browser TLS + cookies)
+        hw.layoutParams = FrameLayout.LayoutParams(1, 1)
+        if (ok) verifiedOrigin = hw.url?.toHttpUrlOrNull()
+        web.evaluateJavascript("window.__verifyDone($ok)", null)
+    }
 
     companion object {
         private const val REQ_FILE = 1
